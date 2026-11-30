@@ -1,7 +1,7 @@
 ---
 type: Reference
 tags: [security, privacy, data-flows, architecture, trust]
-timestamp: 2026-11-12
+timestamp: 2026-11-30
 description: >-
   Where data actually travels when you use Autopilot Monitor — what the service
   stores, what it only reads from, and which connections exist because you
@@ -10,7 +10,7 @@ description: >-
 
 # Data Flows and External Services
 
-**Last reviewed: 12 November 2026 · Next review: 2 March 2027.**
+**Last reviewed: 30 November 2026 · Next review: 2 March 2027.**
 
 A technical map of every outbound connection Autopilot Monitor makes, grouped by what actually happens to your data. Read the groups carefully — they are not equivalent, and most of them carry no customer data at all.
 
@@ -71,6 +71,7 @@ To eliminate group 5 entirely: leave diagnostics upload off or on `CustomerSas`,
 # Citations
 
 * [Security & Privacy FAQ](security-faq.md) — data residency, isolation, encryption, retention, and contracting.
+* [Data Control, Retention & Backups](data-control-and-retention.md) — your controls, every retention period and the backup scope on one page.
 * [Network Endpoints](../reference/network-endpoints.md) — the outbound hosts to allow on firewalls and proxies.
 * [Notifications](../integrations/notifications.md) — configuring notification channels.
 * [Push Notifications](../integrations/push-notifications.md) — pairing devices, what a push contains, and how it is encrypted.

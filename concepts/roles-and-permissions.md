@@ -41,7 +41,7 @@ Admin Mode is a safety toggle that gates destructive operations. It is only avai
 
 | Action | Location | Description |
 | --- | --- | --- |
-| **Delete Session** | Dashboard → Actions column | Permanently deletes a session and all its event data. The Actions column only appears while Admin Mode is on. Use the **Select** button above the list to pick several sessions and delete them (or block their devices) in one step — at most 100 per action; deleting more than 10 at once requires typing `DELETE`. |
+| **Delete Session** | Dashboard → Actions column | Deletes a session and all its event data; the platform operators can restore a session deleted by mistake within 30 days, on request. The Actions column only appears while Admin Mode is on. Use the **Select** button above the list to pick several sessions and delete them (or block their devices) in one step — at most 100 per action; deleting more than 10 at once requires typing `DELETE`. |
 | **Mark as Failed** | Session detail page | Manually fails a stuck *In Progress*/*Pending* session that will never complete on its own. |
 | **Mark as Succeeded** | Session detail page | Manually completes a session; also signals a still-running agent to finish up and clean the device. |
 
@@ -55,7 +55,7 @@ For managed service providers, Autopilot Monitor supports **delegated administra
 
 Delegated administration is a **Pro-only** capability: the managing (MSP) tenant must be on the [Pro plan](../plans.md). The managed customer tenants can start on any plan, including Community — if the managing tenant is not on Pro, the delegated scope is empty and no customer data is accessible. Pro includes **two managed tenants**; additional managed tenants can be purchased as add-ons, and every additional slot also extends your organization's and your accounts' AI (MCP) budgets. A pending invitation and a recently removed tenant (24 hours) each keep their slot.
 
-**Managed tenants are on Pro.** A tenant managed by an organization on the Pro plan gets the Pro capabilities for as long as the delegation lasts — its plan badge reads **Pro (MSP)**, also when the tenant has a Pro plan of its own. Conferred Pro does not include delegated administration itself: a managed tenant cannot invite or manage tenants unless it is on Pro in its own right. When the delegation ends, the tenant returns to its own plan; a tenant that had raised its data retention keeps the 30-day grace described under [Plans](../plans.md) before the Community limit applies. A trial of the managing organization does not upgrade its customers.
+**Managed tenants are on Pro.** A tenant managed by an organization on the Pro plan gets the Pro capabilities for as long as the delegation lasts — its plan badge reads **Pro (MSP)**, also when the tenant has a Pro plan of its own. Conferred Pro does not include delegated administration itself: a managed tenant cannot invite or manage tenants unless it is on Pro in its own right. When the delegation ends, the tenant returns to its own plan; a tenant that had raised its data retention keeps the Pro limit for another 30 days before the Community limit applies (see [How long data is kept](../trust/data-control-and-retention.md#how-long-data-is-kept)). A trial of the managing organization does not upgrade its customers.
 
 How the model protects the customer:
 

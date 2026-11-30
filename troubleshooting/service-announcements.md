@@ -11,6 +11,12 @@ description: >-
 
 Documented issues caused by external changes (e.g. Microsoft updates) and platform incidents — each entry describes the impact, what still works, and whether action is needed. Newest first.
 
+## 2026-11-30 — **Change:** Backups Kept 90 Days, Community Rules Only When Submitted
+
+Backups of platform configuration are now deleted after 90 days. Your custom rules reach the community rule pool only when a Tenant Admin submits them; after an offboarding they are kept for 90 days in case you return, then deleted. Everything about collection, control, retention and backups is now on one page: [Data Control, Retention & Backups](../trust/data-control-and-retention.md).
+
+There is nothing to do on your side.
+
 ## 2026-10-22 — **Change:** The Bootstrap Leaves Nothing Behind
 
 A device the bootstrapper skips now keeps nothing of Autopilot Monitor, and the loader downloads and checks the bootstrapper in a folder only SYSTEM and administrators can change. The loader also runs only a current bootstrapper, and the deployment-marker and last-logon guards now work in Intune's default 32-bit PowerShell host as well.

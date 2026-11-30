@@ -62,6 +62,7 @@
 
 ## Trust & Security
 
+* [Data Control & Retention](trust/data-control-and-retention.md)
 * [Security & Privacy FAQ](trust/security-faq.md)
 * [Data Flows & External Services](trust/data-flows.md)
 

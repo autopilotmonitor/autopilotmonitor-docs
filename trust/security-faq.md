@@ -1,6 +1,6 @@
 ---
 type: Concept
-timestamp: 2026-11-16T00:00:00.000Z
+timestamp: 2026-11-30T00:00:00.000Z
 description: >-
   Security, privacy and compliance answers: required and optional permissions,
   data residency, tenant isolation, encryption, retention, MSP access, push
@@ -19,7 +19,7 @@ tags:
 
 ## Security & Privacy FAQ
 
-**Last reviewed: 16 November 2026 · Next review: 14 February 2027.**
+**Last reviewed: 30 November 2026 · Next review: 1 March 2027.**
 
 This page answers the questions a security or data protection reviewer asks before Autopilot Monitor is approved for a production fleet. It is written to be forwarded as-is.
 
@@ -29,6 +29,10 @@ Two principles run through every answer below:
 
 * **Secure configuration is the default.** The settings that carry the most weight — hosted diagnostics upload, delegated access — are off, or point at your own storage, until an administrator explicitly turns them on. Where a default is _not_ the most restrictive option, this page says so plainly rather than leaving you to find out; geolocation is the notable case.
 * **Fail closed, never fail open.** When a check cannot be completed — a certificate chain that cannot be built, an entitlement lookup that errors, a route that nobody registered — the result is denial, not access.
+
+{% hint style="info" %}
+Retention periods, deletion, backups and the settings that control collection are summarized on one page: [Data Control, Retention & Backups](data-control-and-retention.md).
+{% endhint %}
 
 {% hint style="info" %}
 Something not answered here? Ask via a [GitHub issue](https://github.com/okieselbach/Autopilot-Monitor/issues) or [LinkedIn](https://www.linkedin.com/in/oliver-kieselbach). Questions asked once tend to end up on this page.
@@ -72,7 +76,7 @@ No. During Autopilot provisioning the user signs in once to start the process an
 Two honest caveats:
 
 * The agent reads the interactive session's user name from Windows to detect _"the desktop is now up and someone is signed in"_ and to evaluate exclusion rules. That value drives state transitions; it is not stored as a session attribute.
-* If the AutoLogon analyzer is active and the device is configured for automatic logon, the configured default user name can surface as a diagnostic finding — because a device that auto-logs-on is itself the security finding worth reporting.
+* If the device is configured for automatic logon, the configured default user name can surface as a diagnostic finding — because a device that auto-logs-on is itself the security finding worth reporting.
 
 #### Can administrators make the agent collect more?
 
@@ -96,12 +100,13 @@ Yes, if geolocation is enabled — and geolocation **is on by default**. Stated 
 
 * When geolocation is enabled, the agent asks a public geolocation service for the approximate location of its outbound connection. The **session record** stores only the derived **country, region, city, and approximate coordinates** — the IP is deliberately excluded from the location event that appears in the timeline.
 * The **outbound public IP is additionally recorded once per session as a separate diagnostic event.** That event is hidden from the timeline view by default, but it is stored and queryable, and it is subject to your retention period like any other event.
-* **The control that prevents IP collection is switching geolocation off** — a tenant setting, and also an agent command-line switch. With geolocation disabled, no IP and no location data is collected at all, and Geographic Performance simply has no data to show.
+* **The control is the Geo-Location Detection tenant setting.** With it off, the agent makes no location lookup and records neither a location nor the public IP, and Geographic Performance simply has no data to show.
+* **The device's local network configuration is part of the device context** regardless of this setting — for example its network adapters' addresses, gateway and DNS servers — because enrollment problems are often network problems.
 * **Request telemetry does not carry device IPs.** The service's own Application Insights masks `client_IP`, and the application never populates it.
 * One further server-side case: a **distress report** — the emergency channel an agent uses to report that it is failing — records the reporting IP as part of that incident record.
 
 {% hint style="info" %}
-If your data protection assessment requires that no IP addresses are processed, disable geolocation for your tenant. Everything except Geographic Performance keeps working.
+If your data protection assessment requires that no public IP address is processed, disable geolocation for your tenant. Everything except Geographic Performance keeps working.
 {% endhint %}
 
 #### Does anything about the service reach an AI or LLM provider?
@@ -225,7 +230,7 @@ The guarantees:
 * **Ends with membership.** A managing organization can give delegated access only to its own enabled members. Removing or disabling a member under Access Management ends that person's access to every managed tenant and is written to each customer's audit log. Access is also checked against the membership whenever it is evaluated, so a leftover assignment grants nothing.
 * **Removed on offboarding.** Delegated grants pointing at an offboarded tenant are deleted with it, so re-onboarding never silently restores someone's old access.
 
-Certain routes are explicitly excluded from delegated reach even though they are read operations — deletion manifests and the customs archive among them.
+Certain routes are explicitly excluded from delegated reach even though they are read operations — deletion manifests and the archive of offboarded tenants' custom rules among them.
 
 ### Data Protection
 
@@ -268,35 +273,17 @@ With **managed identity**, not storage account keys. Container registry admin ac
 
 #### How long is data kept, and can I control it?
 
-Retention is **per tenant and configurable by you**, default **90 days**. The permitted range is 7 to 90 days on Community and 7 to 365 days on Pro; the plan cap is applied when data is actually deleted, so an out-of-range stored value can never extend retention beyond your plan. Expired sessions are purged automatically.
+Yes. Retention is **per tenant and set by you**: **90 days** by default, 7 to 90 days on Community and 7 to 365 days on Pro. The plan's limit is applied when data is actually deleted, so a stored value can never keep data longer than your plan allows. Expired sessions are purged automatically.
 
-You additionally control:
+You also hold the other controls yourself: **delete sessions**, individually or several at once, and **offboard the tenant** to remove your data from the service.
 
-* **Delete session** — remove monitoring sessions on demand, individually or several at once.
-* **Offboard tenant** — remove your tenant's data and configuration from the service entirely.
+Every period, and what outlives offboarding, is listed on one page: [Data Control, Retention & Backups](data-control-and-retention.md#how-long-data-is-kept).
 
 #### How long is each kind of record kept?
 
-Your retention setting governs enrollment data and the statistics computed from it. The operational records around it have their own lifetimes:
+Your retention setting governs enrollment data and the statistics computed from it. The records around it — audit log, operational records, backups, support reports, feedback and others — have their own lifetimes, listed in one table: [How long data is kept](data-control-and-retention.md#how-long-data-is-kept).
 
-| Record                                                                                                         | Kept for                                                                |
-| -------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| Enrollment sessions with all their events, findings, hosted diagnostics, and the statistics computed from them | **Your retention setting** — 90 days by default                         |
-| Deletion manifests (what makes a deletion reversible)                                                          | **30 days**                                                             |
-| Audit log of administrative actions                                                                            | **180 days**, or your retention setting if longer (Pro, up to 365 days) |
-| Operational events (platform health, security signals)                                                         | **90 days**                                                             |
-| Portal sign-in activity and usage counters                                                                     | **90 days**                                                             |
-| Aggregated usage statistics                                                                                    | **180 days**                                                            |
-| Distress reports (agent emergency channel)                                                                     | **14 days**                                                             |
-| Configuration and authorization backups                                                                        | Under a storage lifecycle policy, currently **90 days**                 |
-| Pairing codes for push notifications                                                                           | Short-lived, **measured in minutes**, and usable once                   |
-| Devices paired for push notifications                                                                          | Until removed — paused after **about a month** without the owner's portal sign-in, deleted when the owner stays away for **a few months**, and removed when the owner loses the Admin or Operator role |
-| *Notify me when done* watches                                                                                  | Until they fire — **a couple of days** at most, **about a month** on a sealed pre-provisioned session |
-| History of received pushes                                                                                     | **On the paired device only**, for the period set there — never stored by the service |
-
-Everything scoped to your tenant is removed when you offboard, regardless of these periods.
-
-Two categories currently have **no time-based expiry** and are removed only on offboarding: product feedback you submitted, and reports an administrator explicitly submitted to us for support. A support report contains what the submitter chose to include — comment, exports, attached logs and screenshots, and, if the submitter ticked that option, a copy of the session's diagnostics package — and that content follows the report's lifetime, not the session's. Bringing enrollment bootstrap records under the same expiry as the sessions they belong to is in progress.
+A support report contains what the submitter chose to include — comment, exports, attached logs and screenshots, and, if the submitter ticked that option, a copy of the session's diagnostics package. That content follows the report's lifetime, not the session's.
 
 #### What is stored about a paired device?
 
@@ -312,20 +299,23 @@ That design exists so an accidental deletion is recoverable rather than final �
 
 Tenant offboarding is a staged cascade: enumeration of every session, a per-session cascade with a drain step that waits for completion, a safe wipe across every tenant-scoped table, blob cleanup, a second audit-log wipe as defence in depth, removal of the tenant configuration row, and a final completion record. Every stage is idempotent, so an interrupted offboarding resumes correctly rather than leaving residue.
 
-Two things survive offboarding, by design and worth stating plainly:
+A few things outlive offboarding, stated plainly:
 
-* **Product feedback you submitted** is retained. Free-text comments are the signal that improves the product, and they are not tied to enrollment data.
-* **Custom rules and IME log patterns you authored** are archived rather than deleted. This is the community idea working as intended: detection knowledge is what makes this product useful, and a rule that catches a real-world enrollment failure is worth more shared than discarded. Contributed rules and patterns are therefore subject to entering the community pool, so that the next organization hitting the same failure gets a diagnosis instead of a mystery. They are also kept so your own work can be restored if you come back.
+* **Product feedback you submitted** is kept, with the name of the person who sent it, until you ask for its removal. Free-text comments are the signal that improves the product, and they are not tied to enrollment data.
+* **Your custom rules** are kept for 90 days so your work can be restored if you come back, then deleted. They never enter the community rule pool from there: a rule reaches the pool only when a Tenant Admin submits it. See [Contribute a Rule](../rules/contribute-a-rule.md).
+* **Backups and operational records** age out within 90 days.
 
-Neither contains enrollment telemetry or personal data — a rule is a detection definition, not device data. If you would rather have yours removed, ask and it is done.
+If you would rather have something removed earlier, ask and it is done. The full list: [Data Control, Retention & Backups](data-control-and-retention.md#deleting-data).
 
 #### Is data backed up? What is the recovery story?
 
 Honestly and specifically:
 
-* **Configuration, authorization, and rules tables are backed up daily** — exported to a private blob container with a manifest written last as a durability anchor, and aged out by a storage lifecycle policy. Restore is guarded: full-table restore is forbidden on authorization tables and replace-all is forbidden on audit tables, so a restore cannot be used to escalate privilege or erase an audit trail.
+* **Important platform configuration — settings, roles and rules — is backed up daily** to a private blob container, with a manifest written last as a durability anchor. Each backup is kept for 90 days. Restores are an operator action, not a portal feature.
 * **Session and event telemetry is not backed up.** It is time-bounded operational telemetry with a retention window measured in weeks, reproducible by the next enrollment. Treat Autopilot Monitor as a monitoring system, not a system of record.
 * **Storage is locally redundant (LRS)** within Germany West Central. There is no cross-region disaster-recovery failover today — see [What we do not do](security-faq.md#what-we-do-not-do-yet).
+
+The same facts next to the retention periods: [Backups](data-control-and-retention.md#backups).
 
 #### How do diagnostics uploads work? Do my logs leave my tenant?
 
@@ -478,7 +468,7 @@ Stated explicitly, because a reviewer will find out anyway and the answer is bet
 * **No application-level certification.** glueckkanja AG, which operates the service, is ISO/IEC 27001 certified, and Azure carries Microsoft's certifications — but Autopilot Monitor as an application is not separately certified against SOC 2, ISO 27001, or a comparable scheme.
 * **No customer-managed encryption keys (CMK/BYOK).** Encryption at rest uses platform-managed keys.
 * **No cross-region disaster recovery.** Storage is locally redundant within Germany West Central; a regional outage means an outage.
-* **Session and event telemetry is not backed up** — only configuration, authorization, and rules tables are.
+* **Session and event telemetry is not backed up** — only important platform configuration is.
 * **No self-hosted deployment option** — see above for the reasoning and the compensating controls.
 
 Several of these are on the path to Pro general availability. If one of them blocks an evaluation for you, say which one — that is the most useful signal we can get.
@@ -486,6 +476,7 @@ Several of these are on the path to Pro general availability. If one of them blo
 ## Citations
 
 * [Terms of Use](https://www.autopilotmonitor.com/terms) and [Privacy Policy](https://www.autopilotmonitor.com/privacy) — the binding documents; this page is the technical explanation behind them.
+* [Data Control, Retention & Backups](data-control-and-retention.md) — what is collected, your controls, every retention period and the backup scope on one page.
 * [Data Flows & External Services](data-flows.md) — every outbound connection and what it carries.
 * [Plans](../plans.md) — Community versus Pro.
 * [Agent Lifecycle & Security](../concepts/agent-lifecycle-and-security.md) — how the agent installs, authenticates, and removes itself.

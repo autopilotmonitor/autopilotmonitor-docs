@@ -56,6 +56,6 @@ Page size is adjustable (10–100), and a **full-width layout** toggle is availa
 
 ## Admin actions
 
-With [Admin Mode](../concepts/roles-and-permissions.md#admin-mode) enabled, an **Actions** column appears with a delete button per session (confirmation required — deletion permanently removes the session and all its events).
+With [Admin Mode](../concepts/roles-and-permissions.md#admin-mode) enabled, an **Actions** column appears with a delete button per session (confirmation required — deletion removes the session and all its events; see [Deleting data](../trust/data-control-and-retention.md#deleting-data)).
 
 For MSP/delegated admins the dashboard spans the managed tenants (indicated by a banner); regular users without a role never see this page — they are redirected to the [Progress Portal](progress-portal.md).

@@ -1,5 +1,17 @@
 # Log
 
+## 2026-11-30
+
+* **Add**: `trust/data-control-and-retention.md` — new page: what is collected, the settings that control it, where data goes, every retention period, deleting and offboarding, backups and community rules on one page, with links to the detail pages. The retention table moves here from the Security & Privacy FAQ.
+* **Update**: `trust/security-faq.md` — retention, record lifetimes and backups shortened to an answer plus a link to the new page; backups are kept 90 days; custom rules are kept 90 days after offboarding and reach the community pool only when submitted; product feedback keeps the sender's name; the geolocation control is the tenant setting only, and the local network configuration stays part of the device context.
+* **Update**: `trust/data-flows.md` — citation of the new page.
+* **Update**: `reference/settings.md` — Geo-Location Detection without the ISP lookup; Data Retention Period names what is deleted and links the record lifetimes; Offboard Tenant names the 90-day rule archive.
+* **Update**: `reference/agent-command-line.md` — `--disable-geolocation` removed; the tenant setting is the control.
+* **Update**: `concepts/roles-and-permissions.md`, `portal-guide/dashboard-and-sessions.md` — a deleted session can be restored on request within 30 days; the 30-day retention grace after Pro links the new page.
+* **Update**: `troubleshooting/faq.md` — offboarding links the new page.
+* **Update**: `troubleshooting/service-announcements.md` — backups kept 90 days, custom rules reach the community pool only when submitted.
+* **Update**: `SUMMARY.md`, `index.md` — the new page is listed first under Trust & Security and joins the trust-page maintenance rule.
+
 ## 2026-11-27 (2)
 
 * **Update**: `reference/settings.md` — Local Admin Analyzer: the account the device's Windows LAPS policy manages (automatic account management or **Administrator Account Name**) is allowed as an administrator without an entry once Windows LAPS has set its password; an account a script creates for Windows LAPS is reported until then; `WLapsDefuncted…` and `WLapsPending…` accounts are still reported.

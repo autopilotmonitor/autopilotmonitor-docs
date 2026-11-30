@@ -19,7 +19,6 @@ In production the agent needs no parameters — the bootstrap script installs an
 | `--no-cleanup` | Suppresses self-destruct after enrollment; agent files and the scheduled task remain for post-enrollment debugging. |
 | `--keep-logfile` | Preserves the log directory during self-destruct. |
 | `--reboot-on-complete` | Reboots the device after enrollment completes (default delay 10 s, configurable via remote configuration). |
-| `--disable-geolocation` | Disables the IP-based geo-location lookup for this run. |
 
 ## Authentication & bootstrap
 

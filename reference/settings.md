@@ -101,7 +101,7 @@ Opt-in, per-tenant Microsoft Graph permission grants that unlock optional featur
 | Self-Destruct on Complete | Enabled | The agent removes its scheduled task and files after enrollment. Recommended — the agent is temporary by design. |
 | Keep Log File | Disabled | Preserve the agent's local log through self-destruct (troubleshooting). |
 | Reboot on Complete | Disabled | Reboot when enrollment completes; **Reboot Delay** 0–3600 s (default 10 s). |
-| Geo-Location Detection | Enabled | IP-based public IP / approximate location / ISP lookup at enrollment time. Disable if outbound third-party requests are prohibited. |
+| Geo-Location Detection | Enabled | Looks up the device's approximate location from its public IP address at enrollment time and records both. When disabled, no lookup runs and neither is recorded. Disable if outbound third-party requests are prohibited. |
 | Set Timezone Automatically | Disabled | Sets the device timezone from the geolocation result (`tzutil /s`). Requires Geo-Location Detection. |
 | Set Delivery Optimization Group ID | Disabled | Sets the `DOGroupId` policy to a GUID fingerprinted from the local network (default gateway IP + MAC), so devices behind the same gateway form one Delivery Optimization peering group. Only takes effect when your Intune configuration sets DO Download Mode to Group (2). An existing `DOGroupId` or `DOGroupIdSource` policy is never overwritten. |
 | Keep Awake During User-ESP | Disabled | Holds the device awake (system and display) during the User-ESP / Account Setup phase so idle standby or sleep cannot stall app installs and account provisioning. Reboots are unaffected. The hold ends when the User-ESP page closes, or after a safety cap derived from the ESP timeout. With the **RealmJoin Watcher** on, it lasts until RealmJoin starts its deployment, at most 30 minutes longer. |
@@ -147,14 +147,14 @@ Relaxes the [Gather Rule guardrails](../rules/gather-rules.md#security-guardrail
 
 | Setting | Default | Description |
 | --- | --- | --- |
-| Data Retention Period | 90 days (7–90 Community, 7–365 Pro) | Sessions and events are deleted automatically after this period. The minimum is 7 days; the maximum depends on your [plan](../plans.md) — 90 days on Community, 365 days on Pro. Values outside that range are rejected. |
+| Data Retention Period | 90 days (7–90 Community, 7–365 Pro) | Sessions with their events, findings and hosted diagnostics packages are deleted automatically after this period, counted from each session's start. The minimum is 7 days; the maximum depends on your [plan](../plans.md) — 90 days on Community, 365 days on Pro. Values outside that range are rejected. The lifetimes of all other records: [Data Control, Retention & Backups](../trust/data-control-and-retention.md#how-long-data-is-kept). |
 | Session Timeout | 5 hours (1–12) | *In Progress* sessions inactive past this threshold are reclassified from the evidence rather than blanket-failed: if Device Setup already finished they become **Awaiting User**, otherwise they eventually settle as **Incomplete** (a non-completion, **not** counted as a failure), and a session that later completes is reconciled to **Succeeded**. See [Sessions & Statuses](../concepts/sessions-and-statuses.md#timeouts-what-happens-to-stuck-sessions). Set it to match or slightly exceed your ESP timeout. |
 
 ### Danger Zone
 
 | Action | Description |
 | --- | --- |
-| Offboard Tenant | **Irreversibly deletes all tenant data** — sessions, events, rules, audit logs, configuration, and all member accounts — and signs you out. Requires typing `OFFBOARD` to confirm. |
+| Offboard Tenant | **Deletes all tenant data** — sessions, events, rules, audit logs, configuration, and all member accounts — and signs you out. Your custom rules are kept for 90 days in case you return; what else outlives offboarding: [Data Control, Retention & Backups](../trust/data-control-and-retention.md#deleting-data). Requires typing `OFFBOARD` to confirm. |
 
 ### Delegated Access
 
