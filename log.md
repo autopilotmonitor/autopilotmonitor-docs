@@ -1,5 +1,13 @@
 # Log
 
+## 2026-12-02
+
+* **Update**: `concepts/roles-and-permissions.md` — new section *Roles from Entra app roles*: off by default and turned on by support; assigned to users or groups on the Autopilot Monitor enterprise application (groups need Entra ID P1 or P2, nested groups do not count); applies at the next sign-in; the highest role counts; an entry under Access Management takes precedence and a disabled entry blocks access; app-role members are not listed; bootstrap tokens for an Operator and delegated access still need an entry; roles do not limit who can sign in (Assignment required). The push section links the new section.
+* **Update**: `reference/settings.md` — Access Management row *Entra app roles (on request)*.
+* **Update**: `troubleshooting/progress-portal-only.md` — the Entra bullet links the new section and names nested groups.
+* **Update**: `troubleshooting/app-registration-migration.md` — the app-role bullet links the new section.
+* **Update**: `index.md` — the Roles & Permissions entry names Entra app roles.
+
 ## 2026-11-30
 
 * **Add**: `trust/data-control-and-retention.md` — new page: what is collected, the settings that control it, where data goes, every retention period, deleting and offboarding, backups and community rules on one page, with links to the detail pages. The retention table moves here from the Security & Privacy FAQ.

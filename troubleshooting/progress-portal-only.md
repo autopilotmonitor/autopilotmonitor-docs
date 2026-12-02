@@ -40,5 +40,5 @@ To start monitoring after that, someone with the **Global Administrator** or **P
 ## You have a role, but still see only the Progress Portal
 
 * **The role is brand new.** Reload the page after a minute.
-* **The role was assigned in Entra.** If your organization assigns portal roles as app roles on the Autopilot Monitor enterprise application, the role arrives with your next sign-in. Sign out and sign in again.
+* **The role was assigned in Entra.** If your organization assigns portal roles as [app roles](../concepts/roles-and-permissions.md#roles-from-entra-app-roles) on the Autopilot Monitor enterprise application, the role arrives with your next sign-in. Sign out and sign in again. A role assigned to a group reaches only its direct members, not the members of a group nested inside it.
 * **Your entry is disabled.** A disabled entry under **Settings → Access Management** blocks access, even when Entra assigns you a role. Ask your admin to enable it.

@@ -3,8 +3,8 @@ type: Concept
 tags: [roles, permissions, rbac]
 description: >-
   Who can see and do what in the portal: Tenant Admin, Operator and Viewer
-  roles, members without a role, push notifications, the Admin Mode safety
-  toggle, and MSP fleet access.
+  roles, roles from Entra app roles, members without a role, push
+  notifications, Admin Mode and MSP fleet access.
 ---
 
 # Roles & Permissions
@@ -24,9 +24,23 @@ Every member with a role can send feedback to the Autopilot Monitor team from th
 
 Team members are added by UPN under **Settings → Access Management**. The list shows one line per member and filters by role; click a member to change the role or to disable or remove the entry. The same page adds a **service principal** (an application in your tenant, by its application ID) for unattended automation over the [MCP integration](../integrations/ai-integration-mcp.md#service-principals-and-automation); a service principal is always a Viewer. The same entry admits an app of your own that signs users in and sends their tokens ([Your own app on behalf of users](../integrations/ai-integration-mcp.md#your-own-app-on-behalf-of-users)). Only an app added this way is accepted. Each person still needs their own role, and through the app they can only read, whatever that role is.
 
+## Roles from Entra app roles
+
+Instead of adding each member under Access Management, you can assign the roles in Microsoft Entra, to users or to whole groups. This is off by default: ask [support](../legal/support-and-service-level.md#how-to-reach-us) to turn it on for your tenant. Once it is on, **Settings → Access Management** says so above the member list.
+
+To assign a role, open the **Autopilot Monitor** enterprise application in the Microsoft Entra admin center, go to **Users and groups → Add user/group**, and pick the users or groups and the role **Admin**, **Operator** or **Viewer**.
+
+* **Groups need Microsoft Entra ID P1 or P2.** Only direct members of an assigned group get its role; members of a group nested inside it do not.
+* **Changes apply at the next sign-in.** A role added or removed in Entra reaches the portal when the person signs in again.
+* **The highest role counts** when someone holds several, for example through two groups.
+* **An entry under Access Management takes precedence.** It sets the role whatever Entra assigns, and a disabled entry blocks access. Use it to give one person a different role than their group, or to shut them out.
+* **People with an app role are not listed** under Access Management unless they also have an entry there.
+* **Some things still need an entry:** letting an Operator manage bootstrap tokens, and delegated (MSP) access to managed tenants. An Admin from an app role manages bootstrap tokens without one.
+* **Assigning roles does not limit who can sign in.** Members of your organization without a role still reach the Progress Portal. To admit only assigned users, set **Properties → Assignment required? = Yes** on the enterprise application; then members you added under Access Management need an assignment too.
+
 ## Push notifications
 
-**Admins and Operators** can pair their own phones and browsers for [push notifications](../integrations/push-notifications.md) and use **Notify me when done** on a running session — whether their role comes from the member list under **Settings → Access Management** or from Entra app roles.
+**Admins and Operators** can pair their own phones and browsers for [push notifications](../integrations/push-notifications.md) and use **Notify me when done** on a running session — whether their role comes from the member list under **Settings → Access Management** or from [Entra app roles](#roles-from-entra-app-roles).
 
 * A **Tenant Admin** adds the Push channel that turns push on, sees every paired device of the tenant under **Push devices**, and can rename or remove any of them. Everyone else sees, renames and removes their own devices.
 * **Viewers** and **members without a role** cannot pair devices.
