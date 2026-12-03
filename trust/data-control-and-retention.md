@@ -1,6 +1,6 @@
 ---
 type: Reference
-timestamp: 2026-11-30T00:00:00.000Z
+timestamp: 2026-12-03T00:00:00.000Z
 description: >-
   What is collected, what you control, how long each kind of record is kept and
   what is backed up — on one page, with links to the details.
@@ -15,7 +15,7 @@ tags:
 
 # Data Control, Retention & Backups
 
-**Last reviewed: 30 November 2026 · Next review: 1 March 2027.**
+**Last reviewed: 3 December 2026 · Next review: 1 March 2027.**
 
 This page answers four questions in one place: what Autopilot Monitor collects, what you control, how long it is kept, and what is backed up. Each section links to the page with the details.
 
@@ -52,7 +52,7 @@ Your data is stored in Azure **Germany West Central** and is not replicated to a
 Who else may read your data is also your decision:
 
 * **Delegated (MSP) access** is read-only and appears in your audit log. You can end it at any time. See [Delegated (MSP) access](security-faq.md#delegated-msp-access).
-* **AI assistants (MCP)** reach only accounts that hold a role in your tenant. You can block single accounts; on request, MCP is switched off for your whole organization. See [AI Integration (MCP)](../integrations/ai-integration-mcp.md).
+* **AI assistants (MCP)** reach only accounts that hold a role in your tenant. Disabling or removing a member under Access Management ends its portal and MCP access together; on request, MCP can also be blocked for single accounts that keep their portal access, or switched off for your whole organization. See [AI Integration (MCP)](../integrations/ai-integration-mcp.md#prerequisites).
 
 ## How long data is kept
 

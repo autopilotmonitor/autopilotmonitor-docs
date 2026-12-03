@@ -1,7 +1,7 @@
 ---
 type: Reference
 tags: [security, privacy, data-flows, architecture, trust]
-timestamp: 2026-11-30
+timestamp: 2026-12-03
 description: >-
   Where data actually travels when you use Autopilot Monitor — what the service
   stores, what it only reads from, and which connections exist because you
@@ -10,7 +10,7 @@ description: >-
 
 # Data Flows and External Services
 
-**Last reviewed: 30 November 2026 · Next review: 2 March 2027.**
+**Last reviewed: 3 December 2026 · Next review: 2 March 2027.**
 
 A technical map of every outbound connection Autopilot Monitor makes, grouped by what actually happens to your data. Read the groups carefully — they are not equivalent, and most of them carry no customer data at all.
 
@@ -61,7 +61,7 @@ These connections exist **only because someone configured them**. They point at 
 | **Your own Azure storage account** | Diagnostics upload with the default `CustomerSas` destination | The diagnostics package — agent logs and state, IME logs, session info, RealmJoin logs when that watcher is enabled, plus the additional log paths your administrators configure. This is the default: the payload never reaches our infrastructure. |
 | **Microsoft Teams, Slack, Discord, or a generic webhook endpoint** | Notification channels you configure | Alert payloads — session, device, and finding details. Webhook targets pass an SSRF guard before any request is made. |
 | **Push notifications to paired devices** — through the push service of each device's platform (Apple, Google, Microsoft, Mozilla) | A Push channel your Tenant Admin adds; devices your Admins and Operators pair | Lock-screen details of an alert — event, result, device name, masked serial, a portal link — encrypted end to end; the push service relays ciphertext and sees only delivery metadata. See [Push Notifications](../integrations/push-notifications.md#security-and-conditional-access). |
-| **Your AI assistant** | If a user connects an AI client through the [MCP integration](../integrations/ai-integration-mcp.md) | Whatever that assistant queries. The platform itself makes no AI calls; this transfer is initiated by your user, to your vendor, under your agreement with them. MCP access is limited to accounts that hold a role in your tenant — people, or a service principal your admin added as a read-only member and consented to in Entra; individual accounts can be blocked, and MCP can be switched off for your whole organization on request. An app of your own that sends its users' tokens is accepted only after your admin has added it as a member, and people connecting through it can only read. |
+| **Your AI assistant** | If a user connects an AI client through the [MCP integration](../integrations/ai-integration-mcp.md) | Whatever that assistant queries. The platform itself makes no AI calls; this transfer is initiated by your user, to your vendor, under your agreement with them. MCP access is limited to accounts that hold a role in your tenant — people, or a service principal your admin added as a read-only member and consented to in Entra. Disabling or removing a member ends its portal and MCP access together; on request, MCP can also be blocked for individual accounts that keep their portal access, or switched off for your whole organization. An app of your own that sends its users' tokens is accepted only after your admin has added it as a member, and people connecting through it can only read. |
 | **IP geolocation service** (`ipinfo.io`, fallbacks `ifconfig.co` and Microsoft's Delivery Optimization geo endpoint) | Geolocation, a tenant setting that is **on by default** | The device's outbound connection reaches the service, which returns approximate location. The session stores country, region, city, and approximate coordinates (only the country when the Delivery Optimization fallback answers); the outbound IP is stored separately as a diagnostic event. Disable geolocation to stop this entirely — see the [Security & Privacy FAQ](security-faq.md#is-the-devices-ip-address-stored). |
 
 {% hint style="info" %}

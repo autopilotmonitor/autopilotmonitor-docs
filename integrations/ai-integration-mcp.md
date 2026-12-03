@@ -30,7 +30,10 @@ Your existing sign-in token is forwarded with every request — the MCP server s
 
 ## Prerequisites
 
-1. **A role in your organization's tenant** — MCP access follows your portal role: an account with a role (Admin, Operator or Viewer) can connect, an account without one cannot, and individual accounts can be blocked. On request, MCP can also be switched off for your whole organization; every connection attempt then shows the recorded reason, while portal and API access stay unchanged. Tenant admins can see usage under **Configuration → Reporting → MCP Usage**.
+1. **A role in your organization's tenant** — MCP access follows your portal role: every account with a role (Admin, Operator or Viewer) can connect, an account without one cannot. There is no separate MCP allow-list.
+   * **Ending access** — a Tenant Admin disables or removes the account's member entry under **Settings → Access Management**. That ends its portal and MCP access together.
+   * **On request** — MCP can be blocked for individual accounts while they keep their portal access, or switched off for your whole organization. With MCP switched off, every connection attempt shows the recorded reason, while portal and API access stay unchanged.
+   * **Usage** — Tenant admins see it under **Configuration → Reporting → MCP Usage**.
 2. **An MCP client** — one of the [supported AI clients](#supported-ai-clients), an AI client your organization hosts itself (registered by a Tenant Admin first — see [Self-hosted AI clients](#self-hosted-ai-clients)), an app of your own that sends its users' tokens (added as a member first — see [Your own app on behalf of users](#your-own-app-on-behalf-of-users)), or unattended automation with its own application identity (see [Service principals and automation](#service-principals-and-automation)).
 
 ## Client setup
@@ -187,7 +190,7 @@ Some clients sign users in through their own Microsoft Entra app registration an
 2. **Add the app as a member.** Under **Settings → Access Management** switch the add form to **Service principal** and enter the app's application (client) ID. It is the same entry as for automation and always shows the **Viewer** role.
 3. **Configure the client.** Let it request its tokens for the scope `api://886ab5e2-6144-442c-80cc-9b28e0667731/access_as_user` and send them as `Authorization: Bearer …` to `https://mcp.autopilotmonitor.com/mcp` (Streamable HTTP).
 
-Each person keeps their own identity. They need a role in your tenant like any MCP user, their requests count against their own and your organization's MCP budget, and blocking their account ends their access. Through the app they can only read, whatever their role; as delegated (MSP) administrators they read the tenants they manage. Removing or disabling the app's member entry ends access for all of its users within about two minutes.
+Each person keeps their own identity. They need a role in your tenant like any MCP user, their requests count against their own and your organization's MCP budget, and disabling or removing their own member entry ends their access. Through the app they can only read, whatever their role; as delegated (MSP) administrators they read the tenants they manage. Removing or disabling the app's member entry ends access for all of its users within about two minutes.
 
 **Connection refused?**
 
@@ -216,4 +219,4 @@ The server implements the **current MCP specification (revision 2026-07-28)** �
 
 Authentication follows the specification's OAuth 2.1 profile: PKCE (S256) is mandatory, the authorization response carries the RFC 9207 issuer so clients can detect mix-up attacks, and clients register either through a **Client ID Metadata Document** (the client identifies itself with an HTTPS URL that serves its metadata — the mechanism the current specification recommends) or, for older clients, through Dynamic Client Registration. Redirect targets are checked against a fixed allowlist of AI-vendor callback URLs plus loopback, whichever registration mechanism a client uses; a self-hosted client may redirect only to the exact callback a Tenant Admin registered for it.
 
-Tokens are issued by Microsoft Entra ID and follow its lifetimes: an access token typically lasts about an hour, and a refresh token renews itself while it is in use. To end a person's MCP access, remove their role or block the account; this takes effect on their next request within about two minutes, whatever token they hold. Revoking the user's sessions in Entra also invalidates the refresh tokens already issued; a password change by the user alone does not.
+Tokens are issued by Microsoft Entra ID and follow its lifetimes: an access token typically lasts about an hour, and a refresh token renews itself while it is in use. Whether a Tenant Admin disables or removes a person's member entry or MCP is blocked for their account on request, the change takes effect on their next request within about two minutes, whatever token they hold. Revoking the user's sessions in Entra also invalidates the refresh tokens already issued; a password change by the user alone does not.

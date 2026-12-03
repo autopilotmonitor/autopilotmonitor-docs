@@ -2,6 +2,9 @@
 
 ## 2026-12-03
 
+* **Update**: `integrations/ai-integration-mcp.md` — Prerequisites: every account with a role can connect, and there is no separate MCP allow-list; a Tenant Admin ends access by disabling or removing the member entry, which ends portal access too; blocking MCP alone for single accounts and switching it off for the whole organization are on request. *Your own app on behalf of users* and *Protocol support* use the same wording.
+* **Update**: `trust/security-faq.md`, `trust/data-flows.md`, `trust/data-control-and-retention.md` — who ends MCP access: disabling or removing a member ends portal and MCP access together; blocking MCP alone for single accounts and switching it off for a whole organization are on request. Last reviewed 3 December 2026.
+* **Update**: `changelog/platform-changelog.md` — September 2026, *MCP access follows your tenant role*: blocking individual accounts is on request.
 * **Update**: `trust/security-faq.md` — *What roles exist?*: a person's first platform or delegated role counts only for sign-ins after it was given; the portal picks it up by itself.
 * **Update**: `concepts/roles-and-permissions.md` — a member entry belongs to the account that first signs in with it; a re-created account gets nothing from the old entry until it is added again; an account renamed in Entra keeps its roles under the new name, and the audit log shows the previous name; a role given to the old name after the account last signed in with it, or raised or re-enabled there, does not move; a rename alone never ends access.
 * **Update**: `reference/settings.md` — Team Members & Roles: an entry belongs to the account; adding an existing member replaces the entry; a renamed member keeps it.
