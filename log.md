@@ -2,6 +2,7 @@
 
 ## 2026-12-03
 
+* **Update**: `trust/security-faq.md` — *What roles exist?*: a person's first platform or delegated role counts only for sign-ins after it was given; the portal picks it up by itself.
 * **Update**: `concepts/roles-and-permissions.md` — a member entry belongs to the account that first signs in with it; a re-created account gets nothing from the old entry until it is added again; an account renamed in Entra keeps its roles under the new name, and the audit log shows the previous name; a role given to the old name after the account last signed in with it, or raised or re-enabled there, does not move; a rename alone never ends access.
 * **Update**: `reference/settings.md` — Team Members & Roles: an entry belongs to the account; adding an existing member replaces the entry; a renamed member keeps it.
 * **Update**: `trust/security-faq.md` — *How do portal users authenticate?*: roles are tied to the account's tenant ID and object ID, not just its name, and follow a rename; a role given to the old name after the account last signed in with it does not follow. Last reviewed 3 December 2026.
