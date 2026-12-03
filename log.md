@@ -2,6 +2,7 @@
 
 ## 2026-12-03
 
+* **Update**: `integrations/ai-integration-mcp.md` — Prerequisites: an organization that uses Autopilot Monitor comes first, and every plan includes the AI integration within its usage limits; with MCP switched off, a connection attempt is refused with the recorded reason; new section *If connecting fails*: the sign-in works but the connection is refused (no role, wrong account, organization not set up yet, MCP blocked or switched off), and the AI client cannot reach the server after a quiet period.
 * **Update**: `integrations/ai-integration-mcp.md` — Prerequisites: every account with a role can connect, and there is no separate MCP allow-list; a Tenant Admin ends access by disabling or removing the member entry, which ends portal access too; blocking MCP alone for single accounts and switching it off for the whole organization are on request. *Your own app on behalf of users* and *Protocol support* use the same wording.
 * **Update**: `trust/security-faq.md`, `trust/data-flows.md`, `trust/data-control-and-retention.md` — who ends MCP access: disabling or removing a member ends portal and MCP access together; blocking MCP alone for single accounts and switching it off for a whole organization are on request. Last reviewed 3 December 2026.
 * **Update**: `changelog/platform-changelog.md` — September 2026, *MCP access follows your tenant role*: blocking individual accounts is on request.

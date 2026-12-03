@@ -30,11 +30,12 @@ Your existing sign-in token is forwarded with every request — the MCP server s
 
 ## Prerequisites
 
-1. **A role in your organization's tenant** — MCP access follows your portal role: every account with a role (Admin, Operator or Viewer) can connect, an account without one cannot. There is no separate MCP allow-list.
+1. **An organization that uses Autopilot Monitor** — the server answers from your organization's enrollment data. If your organization has not set it up yet, start with [Requirements & Access](../getting-started/requirements-and-access.md). Every plan includes the AI integration, within its [usage limits](#rate-limits-and-usage-plans).
+2. **A role in your organization's tenant** — MCP access follows your portal role: every account with a role (Admin, Operator or Viewer) can connect, an account without one cannot. There is no separate MCP allow-list.
    * **Ending access** — a Tenant Admin disables or removes the account's member entry under **Settings → Access Management**. That ends its portal and MCP access together.
-   * **On request** — MCP can be blocked for individual accounts while they keep their portal access, or switched off for your whole organization. With MCP switched off, every connection attempt shows the recorded reason, while portal and API access stay unchanged.
+   * **On request** — MCP can be blocked for individual accounts while they keep their portal access, or switched off for your whole organization. With MCP switched off, every connection attempt is refused with the recorded reason, while portal and API access stay unchanged.
    * **Usage** — Tenant admins see it under **Configuration → Reporting → MCP Usage**.
-2. **An MCP client** — one of the [supported AI clients](#supported-ai-clients), an AI client your organization hosts itself (registered by a Tenant Admin first — see [Self-hosted AI clients](#self-hosted-ai-clients)), an app of your own that sends its users' tokens (added as a member first — see [Your own app on behalf of users](#your-own-app-on-behalf-of-users)), or unattended automation with its own application identity (see [Service principals and automation](#service-principals-and-automation)).
+3. **An MCP client** — one of the [supported AI clients](#supported-ai-clients), an AI client your organization hosts itself (registered by a Tenant Admin first — see [Self-hosted AI clients](#self-hosted-ai-clients)), an app of your own that sends its users' tokens (added as a member first — see [Your own app on behalf of users](#your-own-app-on-behalf-of-users)), or unattended automation with its own application identity (see [Service principals and automation](#service-principals-and-automation)).
 
 ## Client setup
 
@@ -100,7 +101,7 @@ claude mcp add --transport http autopilot-monitor https://mcp.autopilotmonitor.c
 
 Remove the header again when you no longer read raw results — every indented response costs roughly 15–45 % more tokens.
 
-**Verify:** ask your assistant *"List all available tools from Autopilot Monitor"* — you should see 20+ tools. If authentication fails, your MCP access probably isn't enabled yet.
+**Verify:** ask your assistant *"List all available tools from Autopilot Monitor"* — you should see 20+ tools. If the connection fails or is refused, see [If connecting fails](#if-connecting-fails).
 
 ## Signing in — which account goes where
 
@@ -119,6 +120,25 @@ flowchart TD
 {% endhint %}
 
 If the connect hangs or fails after the Microsoft sign-in succeeded, it is almost always the first half that's missing: the browser is not (or with the wrong account) signed in at your AI vendor's site. Typical causes are multiple browser profiles, or being signed in to the desktop app only but not in the browser. Sign in to the vendor site in your default browser first, then retry the connect.
+
+## If connecting fails
+
+### The sign-in works, but the connection is refused
+
+The Microsoft sign-in completes, and your AI client then reports that it cannot use the server. The wording depends on the client: the server refused the request, the connector is not connected or not responding, or the client asks you to authenticate again.
+
+The server accepted the sign-in but not the account. The usual reasons:
+
+* **The account has no role.** Ask your organization's Autopilot Monitor admin to add you under **Settings → Access Management**. [Signed in, but only the Progress Portal](../troubleshooting/progress-portal-only.md) explains how to find your admin.
+* **It is the wrong account.** Sign in with the work account that holds your Autopilot Monitor role — see [Signing in — which account goes where](#signing-in-which-account-goes-where).
+* **Your organization does not use Autopilot Monitor yet.** See [Requirements & Access](../getting-started/requirements-and-access.md).
+* **MCP is blocked for your account or switched off for your organization.** Ask your Autopilot Monitor admin.
+
+Then connect again.
+
+### The AI client cannot reach the server
+
+Your AI client reports that it cannot reach the server, or that it cannot tell how to sign in. After a quiet period the server needs up to a minute for its first answer. Wait a minute and try again.
 
 ## Available tools
 
