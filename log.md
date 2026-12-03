@@ -1,5 +1,12 @@
 # Log
 
+## 2026-12-03
+
+* **Update**: `concepts/roles-and-permissions.md` — a member entry belongs to the account that first signs in with it; a re-created account gets nothing from the old entry until it is added again; an account renamed in Entra keeps its roles under the new name, and the audit log shows the previous name; a role given to the old name after the account last signed in with it, or raised or re-enabled there, does not move; a rename alone never ends access.
+* **Update**: `reference/settings.md` — Team Members & Roles: an entry belongs to the account; adding an existing member replaces the entry; a renamed member keeps it.
+* **Update**: `trust/security-faq.md` — *How do portal users authenticate?*: roles are tied to the account's tenant ID and object ID, not just its name, and follow a rename; a role given to the old name after the account last signed in with it does not follow. Last reviewed 3 December 2026.
+* **Update**: `changelog/platform-changelog.md` — December 2026: roles follow a renamed account; a member entry belongs to the account that first signs in with it.
+
 ## 2026-12-02
 
 * **Update**: `concepts/roles-and-permissions.md` — new section *Roles from Entra app roles*: off by default and turned on by support; assigned to users or groups on the Autopilot Monitor enterprise application (groups need Entra ID P1 or P2, nested groups do not count); applies at the next sign-in; the highest role counts; an entry under Access Management takes precedence and a disabled entry blocks access; app-role members are not listed; bootstrap tokens for an Operator and delegated access still need an entry; roles do not limit who can sign in (Assignment required). The push section links the new section.

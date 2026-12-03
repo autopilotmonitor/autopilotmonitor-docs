@@ -15,6 +15,10 @@ The same entries appear in the portal under **Help (?) → What's new** and behi
 
 Found a bug or want to give feedback? Use **Help (?) → Send feedback** in the portal or [open a GitHub Issue](https://github.com/okieselbach/Autopilot-Monitor/issues) — it helps more than you might think.
 
+## December 2026
+
+* **Roles follow a renamed account** — When an account that has signed in before is renamed in Microsoft Entra, its roles move to the new name at its next sign-in: its entry under Access Management, MSP group assignments and delegated access. Your audit log shows each change with the previous name. A role given to the old name after the account last signed in with it stays with that name. A member entry belongs to the account that first signs in with it, so an account deleted and re-created under the same name gets nothing from it until it is added again. See [Roles & Permissions](../concepts/roles-and-permissions.md#tenant-roles).
+
 ## November 2026
 
 * **Windows LAPS account needs no entry** — *Settings → Agent Analyzers* notes that the account your Windows LAPS policy manages is allowed without an entry, and the *Unexpected Local Admin Accounts* finding explains accounts Windows LAPS renamed aside or left behind. See [Settings](../reference/settings.md#agent-analyzers).

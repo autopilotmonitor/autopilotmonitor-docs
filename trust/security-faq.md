@@ -19,7 +19,7 @@ tags:
 
 ## Security & Privacy FAQ
 
-**Last reviewed: 30 November 2026 · Next review: 1 March 2027.**
+**Last reviewed: 3 December 2026 · Next review: 1 March 2027.**
 
 This page answers the questions a security or data protection reviewer asks before Autopilot Monitor is approved for a production fleet. It is written to be forwarded as-is.
 
@@ -149,6 +149,7 @@ Through **Microsoft Entra ID**, with multi-tenant JWT validation performed by th
 * Identity-library PII logging is switched off.
 * Metadata retrieval is HTTPS-only, and the per-tenant metadata cache is bounded so an attacker cannot exhaust memory by presenting a stream of invented tenant IDs.
 * The application that requested the token is checked as well. Microsoft Entra issues a user token for Autopilot Monitor to any application an organization has consented to. The service accepts only tokens requested by its own portal and MCP sign-in, or by an application a Tenant Admin of the user's organization added as a member. Through such a member application a person can only read, whatever their role.
+* Roles belong to the account, not just to its name. A role is tied to the account's Microsoft Entra tenant ID and object ID from its first sign-in, so another account that later carries the same user principal name, re-created in your directory or registered in another organization, receives nothing from it. Renaming an account in Entra does not end its access: once the account has signed in before, its roles follow it to the new name at the next sign-in, and your audit log records the change. A role given to the old name after the account last signed in with it does not follow; it stays with that name.
 
 Devices paired for [push notifications](../integrations/push-notifications.md) do not sign in at all. They are paired from a signed-in portal session, and the device token they receive only manages their own pairing — it reads no portal data. See [Does Conditional Access apply to paired devices?](security-faq.md#does-conditional-access-apply-to-paired-devices)
 
