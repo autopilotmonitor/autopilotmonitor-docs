@@ -1,5 +1,13 @@
 # Log
 
+## 2026-12-04
+
+* **Update**: `integrations/ai-integration-mcp.md` — Microsoft 365 Copilot and Cursor / Grok Build join the supported clients (description, intro, *Ways to connect*, *Supported AI clients*), with a request form for an assistant that is not on the list; *Signing in*: the confirmation page and its cookie, and a box for it in the diagram; *If connecting fails*: two new cases (the AI client cannot sign in at all, the sign-in stops after the confirmation page); new section *Registered AI clients* with the Microsoft 365 Copilot guide, *Self-hosted AI clients* is now its subsection and keeps its anchor; *Protocol support*: a registered client covers Copilot, and a new table *Sign-in methods*.
+* **Update**: `reference/settings.md` — AI Integration: the row *Registered AI clients* replaces *Self-hosted AI clients* and names both ways to register; the first row names Cursor / Grok Build.
+* **Update**: `trust/security-faq.md` — *How does an AI assistant authenticate to the MCP server?*: the confirmation page, its cookie and the refused request for another server's token; Microsoft 365 Copilot signs in through a registration like a client the organization hosts itself. Last reviewed 4 December 2026.
+* **Update**: `README.md`, `getting-started/how-it-works.md` — the lists of AI clients name Microsoft 365 Copilot, the README also Cursor / Grok Build.
+* **Update**: `changelog/platform-changelog.md` — December 2026: Microsoft 365 Copilot, the confirmation before an AI assistant connects, Cursor / Grok Build.
+
 ## 2026-12-03
 
 * **Update**: `integrations/ai-integration-mcp.md` — Prerequisites: an organization that uses Autopilot Monitor comes first, and every plan includes the AI integration within its usage limits; with MCP switched off, a connection attempt is refused with the recorded reason; new section *If connecting fails*: the sign-in works but the connection is refused (no role, wrong account, organization not set up yet, MCP blocked or switched off), and the AI client cannot reach the server after a quiet period.

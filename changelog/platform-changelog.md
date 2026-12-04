@@ -17,6 +17,9 @@ Found a bug or want to give feedback? Use **Help (?) → Send feedback** in the 
 
 ## December 2026
 
+* **Microsoft 365 Copilot** — A Tenant Admin registers Copilot under *Settings → Tenant → AI Integration*; the portal then shows every value to enter at Microsoft. The section is now called *Registered AI clients*. See [AI Integration (MCP)](../integrations/ai-integration-mcp.md#microsoft-365-copilot).
+* **Confirm before an AI assistant connects** — When you connect an assistant that runs on the web, Autopilot Monitor first shows which assistant is connecting and where the sign-in result goes. Continue only if you started the connection yourself. See [AI Integration (MCP)](../integrations/ai-integration-mcp.md#signing-in-which-account-goes-where).
+* **Cursor / Grok Build** — The web app and its cloud agents connect with just the server URL. See [AI Integration (MCP)](../integrations/ai-integration-mcp.md#supported-ai-clients).
 * **Roles follow a renamed account** — When an account that has signed in before is renamed in Microsoft Entra, its roles move to the new name at its next sign-in: its entry under Access Management, MSP group assignments and delegated access. Your audit log shows each change with the previous name. A role given to the old name after the account last signed in with it stays with that name. A member entry belongs to the account that first signs in with it, so an account deleted and re-created under the same name gets nothing from it until it is added again. See [Roles & Permissions](../concepts/roles-and-permissions.md#tenant-roles).
 
 ## November 2026
